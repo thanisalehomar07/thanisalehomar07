@@ -1,148 +1,38 @@
-<!--
-  EMERALD // GitHub Profile README
-  GitHub username: thanisalehomar07
-  All banner artwork and the portrait are included in the image files shipped with this README.
-  IMPORTANT: Upload hero-banner.png, highlights.png, focus-areas.png
-  into the SAME folder as README.md (the repository root).
-  No external image service is required.
--->
-
 <div align="center">
-  <img src="./hero-banner.png" width="100%" alt="Green professional banner featuring Almohamadi Thani Saleh Omar's portrait, university and interest in networking and cybersecurity" />
+  <img width="100%" src="https://capsule-render.vercel.app/api?type=rect&amp;color=0:005BFF,32:081A48,65:140D29,100:DD0035&amp;height=172&amp;text=ALMOHAMADI%20THANI%20SALEH%20OMAR&amp;fontColor=FFFFFF&amp;fontSize=39&amp;fontAlignY=43&amp;desc=COMPUTER%20NETWORKS%20%2F%2F%20SECURITY%20%20%20%2B%20%20%20UTM&amp;descSize=17&amp;descAlignY=69&amp;descColor=DBF4FF&amp;animation=fadeIn" alt="Almohamadi Thani Saleh Omar • Computer Networks and Security • UTM" />
+  <br>
+  <img width="100%" src="https://readme-typing-svg.demolab.com/?font=JetBrains+Mono&amp;weight=700&amp;size=23&amp;duration=2600&amp;pause=1600&amp;color=47C8FF&amp;background=080E20&amp;center=true&amp;vCenter=true&amp;width=850&amp;height=62&amp;lines=%3E+Where+does+the+packet+go%3F;%3E+Which+device+decides+its+route%3F;%3E+What+determines+who+gets+access%3F" alt="Where does the packet go? Which device decides its route? What determines who gets access?" />
+  <br><br>
+  <a href="https://github.com/thanisalehomar07/professional-development-portfolio"><img alt="Open portfolio" src="https://img.shields.io/badge/OPEN_PORTFOLIO-075ADB?style=for-the-badge&amp;logo=github&amp;logoColor=white" /></a>
+  <a href="#featured-projects"><img alt="Featured projects" src="https://img.shields.io/badge/PROJECTS-101A36?style=for-the-badge&amp;logo=githubactions&amp;logoColor=52CAFF" /></a>
+  <a href="#contact"><img alt="Contact" src="https://img.shields.io/badge/CONTACT-CB123A?style=for-the-badge&amp;logo=github&amp;logoColor=white" /></a>
+</div>About me
+I'm Almohamadi Thani Saleh Omar, a student from Yemen studying Computer Networks and Security at Universiti Teknologi Malaysia in Johor Bahru.
 
-  <h3>Network & Security Enthusiast · UTM Student · Lifelong Learner</h3>
+I'm interested in what happens between sending a packet and finding out why it never arrived. I use Cisco Packet Tracer to follow traffic between devices and check how each configuration choice affects the result. My goal is to design and secure networks that people can rely on.
+Academic achievement · Dean’s List, Semester 1 · Universiti Teknologi Malaysia
 
-  <a href="https://github.com/thanisalehomar07"><img alt="My GitHub" src="https://img.shields.io/badge/GitHub-Explore%20Profile-14532D?style=for-the-badge&logo=github&logoColor=white" /></a>
-  <a href="https://github.com/thanisalehomar07/professional-development-portfolio"><img alt="Development Portfolio" src="https://img.shields.io/badge/Portfolio-View%20My%20Work-047857?style=for-the-badge&logo=github&logoColor=white" /></a>
-</div>
+Featured projects
+01 / NET  Networking labs
+University coursework · Cisco Packet Tracer
 
-<br>
+I build simulated networks and test whether devices can reach each other. When a test fails, I check the IP addresses, the default gateway and the path the packet takes.
+<details>
+<summary><strong>Lab question · Why can a device reach a neighbor but fail to reach another network?</strong></summary>
+A device can communicate with a host on its own subnet without using a router. To reach a different subnet, it usually sends the packet to its default gateway. That makes the subnet mask and gateway address useful places to start troubleshooting.
+</details>02 / IOT  Smart lock
+Design exploration · ESP32 · Access control
 
-<img src="./highlights.png" width="100%" alt="Highlights: UTM student, Dean's List Semester 1, networking focus, C++ programming" />
-
----
-
-## 👋 Behind the Screen
-
-Hello! I'm **Almohamadi Thani Saleh Omar**, a student from **Yemen** pursuing **Computer Networks and Security** at **Universiti Teknologi Malaysia (UTM)** in Johor Bahru, Malaysia.
-
-I'm interested in how digital systems connect, communicate, and stay secure. I enjoy learning through university coursework and practical activities, and I'm steadily developing my knowledge of **network infrastructure**, **cybersecurity**, and **C++ programming**.
-
-> **My mission:** Become a capable networking and cybersecurity professional who can design, manage, and secure reliable systems.
-
-<table>
-<tr>
-<td width="50%" valign="top">
-<h3>🎓 Education</h3>
-<strong>Universiti Teknologi Malaysia</strong><br>
-Computer Networks and Security<br>
-Johor Bahru, Malaysia
-</td>
-<td width="50%" valign="top">
-<h3>🌱 Currently Exploring</h3>
-<ul>
-<li>Routing and network configuration</li>
-<li>Networking labs and troubleshooting</li>
-<li>Network and access security</li>
-<li>Object-oriented programming with C++</li>
-</ul>
-</td>
-</tr>
-</table>
-
----
-
-## ⚡ My Technical Universe
-
-<img src="./focus-areas.png" width="100%" alt="Three visual panels for network engineering, cybersecurity and C++ programming" />
-
-**Technologies & topics I'm learning or using:**
-
-`C++` · `Computer Networks` · `Network Configuration` · `Cisco Packet Tracer` · `Cybersecurity Fundamentals` · `GitHub`
-
-*I'm still a student, and these represent areas I'm studying or practicing — not claims of professional mastery.*
-
----
-
-## 🧪 Selected Learning & Academic Work
-
-<table>
-<tr>
-<td width="50%" valign="top">
-<h3>🔐 IoT Smart Lock</h3>
-<p><strong>Status:</strong> Project development / exploration</p>
-<p>Exploring a smart access-control system using <strong>ESP32-based devices</strong>, with ideas involving face recognition, QR scanning, and RFID authentication.</p>
-<p><strong>Focus:</strong> Embedded systems · Security · Hardware integration</p>
-</td>
-<td width="50%" valign="top">
-<h3>🌐 Networking Labs</h3>
-<p><strong>Status:</strong> University coursework</p>
-<p>Practicing network simulation and configuration concepts, including connectivity, addressing, and common networking protocols.</p>
-<p><strong>Focus:</strong> Packet Tracer · Troubleshooting · Networking fundamentals</p>
-</td>
-</tr>
-</table>
-
-> More projects and documentation will be added as my studies progress.
-
----
-
-## 🏆 Achievement Unlocked
-
-<table>
-<tr>
-<td align="center" width="110">🏅</td>
-<td>
-<strong>Dean's List Award — Semester 1</strong><br>
-Universiti Teknologi Malaysia (UTM)
-<p>Recognized for strong academic performance. I'm continuing to work toward new academic and personal milestones.</p>
-</td>
-</tr>
-</table>
-
----
-
-## 🧭 My Development Roadmap
-
-| Stage | What I'm focusing on |
-| :--- | :--- |
-| **01 · Build foundations** | Programming, networking concepts, and problem-solving |
-| **02 · Practice hands-on** | Configuration labs, simulations, and technical coursework |
-| **03 · Grow security skills** | Network protection, troubleshooting, and secure systems |
-| **04 · Build a portfolio** | Document projects and share what I've learned on GitHub |
-
----
-
-## 📂 Featured Repository
-
-### [📁 Professional Development Portfolio](https://github.com/thanisalehomar07/professional-development-portfolio)
-
-A growing collection introducing my academic background, professional interests, skills, and career objectives.
-
----
-
-## 📈 GitHub Journey
-
-<div align="center">
-
-**Learning in public, one project and one commit at a time.**
-
-[**View my repositories**](https://github.com/thanisalehomar07?tab=repositories) · [**View my GitHub activity**](https://github.com/thanisalehomar07)
-
-<sub>GitHub displays my live contribution activity on my profile. No third-party statistics service is needed here.</sub>
-
-</div>
-
----
-
-<div align="center">
-
-### 🤝 Let's Connect
-
-Feel free to explore my work and follow my learning journey.
-
-**[GitHub Profile](https://github.com/thanisalehomar07)** &nbsp; · &nbsp; **[Development Portfolio](https://github.com/thanisalehomar07/professional-development-portfolio)**
-
-**THANKS FOR VISITING · KEEP LEARNING 🌿**
-
-</div>
+I'm exploring how an ESP32-based lock could verify who is at the door. I'm comparing RFID cards, QR codes and face recognition, with a focus on what each method requires from the hardware and the person using it.
+<details>
+<summary><strong>Design question · What happens if someone loses a card?</strong></summary>
+One possible design gives each card a separate entry in an access list. That would let an administrator revoke one lost card while keeping everyone else's access intact.
+</details>03 / DOC  Professional development portfolio
+I keep my academic background, developing skills and career goals here. This is the best place to start if you want to see how my coursework fits into my plans for a career in network security.
+Technical skills
+<p>
+  <img alt="C++" src="https://img.shields.io/badge/C%2B%2B-075ADB?style=for-the-badge&amp;logo=cplusplus&amp;logoColor=white" />
+  <img alt="Cisco Packet Tracer" src="https://img.shields.io/badge/Packet_Tracer-101A36?style=for-the-badge&amp;logo=cisco&amp;logoColor=47C8FF" />
+  <img alt="ESP32" src="https://img.shields.io/badge/ESP32-CB123A?style=for-the-badge&amp;logo=espressif&amp;logoColor=white" />
+  <img alt="GitHub" src="https://img.shields.io/badge/GitHub-101A36?style=for-the-badge&amp;logo=github&amp;logoColor=white" />
+</p>
