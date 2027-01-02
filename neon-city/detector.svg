@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 284" width="1000" height="284">
+ <defs><linearGradient id="bg" x2="1" y2=".7"><stop stop-color="#102954"/><stop offset=".55" stop-color="#08132b"/><stop offset="1" stop-color="#200e29"/></linearGradient>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#050d27"/><stop offset=".42" stop-color="#173564"/><stop offset=".69" stop-color="#ae315b"/><stop offset="1" stop-color="#050920"/></linearGradient>
+ <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffad75"/><stop offset=".55" stop-color="#ff334e"/><stop offset="1" stop-color="#f1096a"/></linearGradient>
+ <clipPath id="disc"><circle cx="500" cy="204" r="113"/></clipPath>
+ <clipPath id="panel"><rect width="1000" height="284" rx="22"/></clipPath>
+ <style>
+ @keyframes wink{50%{opacity:.24}} @keyframes run{to{stroke-dashoffset:-600}}
+ @keyframes train{from{transform:translateX(-290px)}to{transform:translateX(1050px)}}
+ @keyframes rise{50%{transform:translateY(-7px)}}
+ @keyframes scan{from{transform:translateY(-24px)}to{transform:translateY(36px)}}
+ @keyframes grow{from{transform:scaleX(0)}}
+ @keyframes type{0%{clip-path:inset(0 100% 0 0)}45%,100%{clip-path:inset(0 0 0 0)}}
+ .type{transform-box:fill-box;animation:type 9s steps(31) infinite}.bar{transform-box:fill-box;animation:grow 1.6s ease-out}
+ .blink{animation:wink 2.3s infinite}.rise{animation:rise 4s ease-in-out infinite}.scan{animation:scan 2.6s ease-in-out infinite alternate}
+ .train{animation:train 9s linear infinite}.flow{stroke-dasharray:14 286;animation:run 6s linear infinite}
+ @keyframes spin{to{transform:rotate(360deg)}} .spin{transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite} @keyframes shield{50%{transform:scaleX(-1)}} .shield{transform-box:fill-box;transform-origin:center;animation:shield 9s ease-in-out infinite} @keyframes crawl{to{stroke-dashoffset:-1000}} .snake{animation:crawl 18s linear infinite}
+ @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+ </style></defs><g clip-path="url(#panel)"><rect x="0" y="0" width="1000" height="284" rx="0" fill="url(#bg)" /><rect x="0" y="0" width="220" height="4" rx="0" fill="#ff4969" /><text x="32" y="44" fill="#ff4969" font-family="monospace" font-size="19" font-weight="600" text-anchor="start">04  //  DESIGN THINKING</text><text x="968" y="44" fill="#b4c7e5" font-family="monospace" font-size="17" font-weight="600" text-anchor="end">GROUP PROJECT   /   IN PROGRESS</text><text x="33" y="106" fill="#f4f7ff" font-family="Arial, sans-serif" font-size="39" font-weight="600" text-anchor="start">Dehydration Detector</text><text x="33" y="151" fill="#b4c7e5" font-family="Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start">Our team is exploring how to alert someone to possible</text><text x="33" y="182" fill="#b4c7e5" font-family="Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start">dehydration. Follow our work in the group portfolio.</text><text x="33" y="239" fill="#4de4ff" font-family="monospace" font-size="18" font-weight="600" text-anchor="start">OPEN PROJECT PORTFOLIO   ↗</text><g class="rise"><path d="M822 68C807 100 757 148 757 184A65 65 0 0 0 887 184C887 148 837 100 822 68Z" fill="#143b72" stroke="#4de4ff" stroke-width="4"/><path d="M780 189Q780 214 807 222" stroke="#4de4ff" stroke-width="5" fill="none" /></g><path d="M700 172H779L790 151L803 192L824 125L841 181L855 172H944" stroke="#ff4969" stroke-width="4" fill="none" /><path d="M700 172H779L790 151L803 192L824 125L841 181L855 172H944" stroke="#f4f7ff" stroke-width="5" fill="none" class="flow"/></g><rect x="1" y="1" width="998" height="282" rx="21" fill="none" stroke="#31517a" stroke-width="2"/></svg>
