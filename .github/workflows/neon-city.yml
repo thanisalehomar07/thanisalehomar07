@@ -1,4 +1,4 @@
-name: Neon City
+name: Neon City V2
 on:
   workflow_dispatch:
 permissions:
@@ -48,6 +48,7 @@ jobs:
            .type{{transform-box:fill-box;animation:type 9s steps(31) infinite}}.bar{{transform-box:fill-box;animation:grow 1.6s ease-out}}
            .blink{{animation:wink 2.3s infinite}}.rise{{animation:rise 4s ease-in-out infinite}}.scan{{animation:scan 2.6s ease-in-out infinite alternate}}
            .train{{animation:train 9s linear infinite}}.flow{{stroke-dasharray:14 286;animation:run 6s linear infinite}}
+           @keyframes spin{{to{{transform:rotate(360deg)}}}} .spin{{transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}} @keyframes shield{{50%{{transform:scaleX(-1)}}}} .shield{{transform-box:fill-box;transform-origin:center;animation:shield 9s ease-in-out infinite}} @keyframes crawl{{to{{stroke-dashoffset:-1000}}}} .snake{{animation:crawl 18s linear infinite}}
            @media(prefers-reduced-motion:reduce){{*{{animation:none!important}}}}
            </style></defs><g clip-path="url(#panel)">{rect(0,0,w,h,'url(#bg)')}{a}</g>{rect(1,1,w-2,h-2,'none',21,'stroke="#31517a" stroke-width="2"')}</svg>'''
            (folder/(name+'.svg')).write_text(data)
@@ -84,47 +85,88 @@ jobs:
           a+='<g class="train">'+line('M0 290H265L253 280H12Z',white,3)+rect(5,285,248,5,blue)+''.join(rect(i,283,12,5,'#05183b') for i in range(12,250,17))+rect(1,289,16,3,red)+'</g>'
           a+=txt(34,44,'◈  JOHOR BAHRU   /   MY',16,blue,True)+txt(966,44,'@THANISALEHOMAR07',16,white,True,600,'end')
           a+=txt(500,365,'ALMOHAMADI THANI SALEH OMAR',42,white,False,800,'middle')+'<g class="type">'+txt(500,400,'COMPUTER NETWORKS + SECURITY',21,blue,True,600,'middle')+'</g>'
+          for y,c,t in [(82,blue,13),(249,red,7)]:
+           a+=f'<g class="train" style="animation-duration:{t}s;animation-delay:-4s"><g transform="translate(0 {y})">'+line('M0 0H86L72 -7H49L40 -2H0',c,3)+line('M15 5H66',white,2)+rect(-48,0,56,1,c)+'</g></g>'
           panel('city',1000,425,a)
-          a=txt(36,42,'01   /   PROFILE',17,blue,True)+txt(36,88,'Universiti Teknologi Malaysia',33)+txt(36,128,'I’m a student from Yemen learning how networks route traffic,',22,soft,False,400)+txt(36,158,'how devices verify access and where connections break.',22,soft,False,400)
-          a+=txt(36,206,'★  DEAN’S LIST   /   SEMESTER 1',18,'#ff9885',True)
-          a+='<g class="rise">'
-          for radius,c in [(83,'#214271'),(72,blue),(65,'#163261')]:a+=dot(866,120,radius,'none',f'stroke="{c}" stroke-width="2" stroke-dasharray="18 5"')
-          a+=txt(866,135,'TS',46,white,True,800,'middle')+dot(938,120,7,red,'class="blink"')+'</g>'
-          panel('profile',1000,240,a)
-          for n,title,l1,l2,c in [(0,'Networking labs','Tracing packets and testing','routes in Cisco Packet Tracer.',blue),(1,'Smart lock','Comparing RFID, QR codes and','face recognition for an ESP32.',red)]:
-           a=txt(26,38,['02   /   COURSEWORK','03   /   DESIGN STUDY'][n],16,c,True)+txt(26,92,title,31)+txt(26,140,l1,20,soft,False,400)+txt(26,168,l2,20,soft,False,400)
-           if not n:
-            d='M356 136L402 60L450 136Z'
-            a+=line(d,'#336795',3)+line(d,blue,4,'class="flow"')
-            for x,y in [(356,136),(402,60),(450,136)]:
-             a+=rect(x-16,y-12,32,24,'#081a37',5,'stroke="#4de4ff" stroke-width="3"')+rect(x-9,y-4,18,8,blue,1,'class="blink"')
-           else:
-            a+=line('M381 93V67A24 24 0 0 1 429 67V93',c,7)+rect(366,84,78,62,'#571635',9,'stroke="#ff4969" stroke-width="3"')+dot(405,109,8,white)+rect(402,109,6,19,white)+rect(354,107,102,3,c,1,'class="scan"')
-           panel(['labs','lock'][n],490,202,a)
-          a=txt(32,43,'04   /   PROFESSIONAL DEVELOPMENT PORTFOLIO',19,blue,True)+txt(32,83,'Explore my UTM coursework, technical skills and career goals.',22,white,False,400)+line('M902 80L944 38M912 38H944V70',blue,5,'class="rise"')
-          panel('portfolio',1000,115,a)
+          portfolio=url+'/professional-development-portfolio'
+          linkedin='https://www.linkedin.com/in/tani-saleh-2688551a1/'
+          def heading(n,title,tag,c=blue):
+           return rect(0,0,220,4,c)+txt(32,44,n+'  //  '+title,19,c,True)+txt(968,44,tag,17,soft,True,600,'end')
+          for name,label,c,icon in [('linkedin','Connect on LinkedIn',blue,'in'),('portfolio','Group work & project',red,'</>')]:
+           a=rect(21,15,55,46,c,9)+txt(48,46,icon,23,'#091328',True,800,'middle')+txt(98,47,label,26)+line('M429 52L456 25H435M456 25V46',c,4,'class="rise"')
+           panel(name,490,76,a)
+          a=heading('01','IDENTITY','SECRH    /    YEAR 1    /    SEM 2')
+          a+='<g class="type">'+txt(32,93,'$ boot thani   >   network ready   [OK]',24,blue,True)+'</g>'
+          a+=txt(32,151,'Hi, I’m Thani.',47)+txt(32,196,'I’m 19 and from Aden, Yemen. I study Computer Networks',23,soft,False,400)+txt(32,227,'and Security at Universiti Teknologi Malaysia.',23,soft,False,400)
+          a+=txt(32,271,'Arabic & English    /    TOEFL iBT    /    Gaming',19,white,True)
+          a+='<g class="spin">'+dot(837,166,91,'none','stroke="#235ca4" stroke-width="5" stroke-dasharray="2 7"')+dot(837,166,80,'none','stroke="#ff4969" stroke-width="3" stroke-dasharray="63 105"')+'</g>'
+          a+='<g class="shield"><path d="M837 106L889 126L884 182Q878 209 837 232Q796 209 790 182L785 126Z" fill="#0a3765" stroke="#4de4ff" stroke-width="5"/>'+line('M837 111V225',blue,2)+dot(837,161,13,white)+rect(832,164,10,24,white)+'</g>'
+          panel('profile',1000,304,a)
+          a=heading('02','EDUCATION','ADEN   >   JOHOR BAHRU',red)
+          a+=line('M57 112H908','#365987',3)+line('M57 112H908',blue,4,'class="flow"')
+          for x,t,s in [(57,'Sama Aden','Secondary school'),(365,'UTM Johor Bahru','Bridging programme'),(687,'UTM • SECRH','Bachelor of Computer Science')]:
+           a+=dot(x,112,14,'#153766')+dot(x,112,7,blue,'class="blink"')+txt(x-18,165,t,25)+txt(x-18,197,s,19,soft,False,400)
+          a+=rect(30,229,940,70,'#091528',13)+txt(50,275,'3.77',36,blue)+txt(149,273,'CGPA',20,soft,True)+txt(946,273,'★   Dean’s List   /   Semester 1',22,white,True,600,'end')
+          panel('education',1000,327,a)
+          a=heading('03','CURRENT COURSES','YEAR 1   •   SEMESTER 2')
+          courses=[('SECD2523-04','Database'),('SECI1013-04','Discrete Structure'),('SECJ1023-01','Programming Technique II'),('SECP1513-03','Technology and Information System'),('SECR1213-06','Network Communications'),('ULRS1032-04','Integrity and Anti-Corruption Course')]
+          for i,(code,label) in enumerate(courses):
+           y=99+48*i
+           a+=rect(32,y-25,166,34,'#112f52',7)+txt(45,y,code,19,blue,True)+txt(225,y,label,23,white,False,500)
+          panel('courses',1000,375,a)
+          a=heading('04','DESIGN THINKING','GROUP PROJECT   /   IN PROGRESS',red)
+          a+=txt(33,106,'Dehydration Detector',39)+txt(33,151,'Our team is exploring how to alert someone to possible',22,soft,False,400)+txt(33,182,'dehydration. Follow our work in the group portfolio.',22,soft,False,400)+txt(33,239,'OPEN PROJECT PORTFOLIO   ↗',18,blue,True)
+          a+='<g class="rise"><path d="M822 68C807 100 757 148 757 184A65 65 0 0 0 887 184C887 148 837 100 822 68Z" fill="#143b72" stroke="#4de4ff" stroke-width="4"/>'+line('M780 189Q780 214 807 222',blue,5)+'</g>'
+          d='M700 172H779L790 151L803 192L824 125L841 181L855 172H944'
+          a+=line(d,red,4)+line(d,white,5,'class="flow"')
+          panel('detector',1000,284,a)
+          a=heading('05','GROUP ASSIGNMENTS','TECHNOLOGY AND INFORMATION SYSTEM')
+          for i,label in enumerate(['NALI Visit and AI Video','Industry Talk and Poster','Academic Report','Newsletter','PC Assembly Lab','Dehydration Detector']):
+           x=30+475*(i%2);y=72+i//2*111
+           c=blue if i<5 else red
+           a+=rect(x,y,460,96,'#0b1934',12,'stroke="#274874"')+rect(x+18,y+19,9,9,c,2,'class="blink"')+txt(x+40,y+29,('ASSIGNMENT 0'+str(i+1) if i<4 else ['LAB','DESIGN THINKING'][i-4])+('   /   DONE' if i<5 else '   /   IN PROGRESS'),16,c,True)+txt(x+18,y+70,label,24)
+          panel('assignments',1000,412,a)
+          a=heading('06','TOOLS & SKILLS','NETWORKING   +   PROGRAMMING',red)
+          for i,(s,t) in enumerate([('C++','Programming'),('Packet Tracer','Network simulation'),('Deeds','Digital logic'),('MySQL Workbench','Databases'),('Visual Studio','Development'),('Dev-C++','Development')]):
+           x=32+i%3*316;y=76+i//3*110
+           c=[blue,red,blue][i%3]
+           a+=rect(x,y,300,94,'#0b1934',10)+rect(x,y+12,4,70,c,2,'class="blink"')+txt(x+20,y+38,s,24)+txt(x+20,y+71,t,18,soft,True,400)
+          a+=txt(32,331,'Teamwork  /  Leadership  /  Communication',22)+txt(32,368,'Problem-solving  /  Critical thinking  /  Time management',22)
+          panel('skills',1000,405,a)
+          a=heading('07','ROADMAP','CERTIFICATION GOAL   /   CCNA')
+          for i,(s,t) in enumerate([('NOW','Networking and C++'),('NEXT','Linux fundamentals'),('GOAL','Cisco CCNA')]):
+           x=32+325*i
+           a+=txt(x,100,s,18,red,True)+txt(x,143,t,23)
+          a+=line('M34 173H953','#305785',4)+line('M34 173H953',blue,5,'class="flow"')
+          for x in [38,360,685]:a+=dot(x,173,7,blue)
+          a+=txt(32,223,'Interests    /    Network engineering, network security and ethical hacking',21,white,False,500)
+          panel('roadmap',1000,260,a)
           langs={}
           weeks=[]
           total=None
-          if os.getenv('GH_TOKEN'):
-           query="""query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{contributionCount weekday}}}} repositories(first:100,orderBy:{field:PUSHED_AT,direction:DESC},isFork:false,privacy:PUBLIC){nodes{languages(first:20,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}}}}}"""
-           req=urllib.request.Request('https://api.github.com/graphql',data=json.dumps(dict(query=query,variables=dict(login=user))).encode(),headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Content-Type':'application/json'})
-           d=json.load(urllib.request.urlopen(req,timeout=30))['data']['user']
-           cal=d['contributionsCollection']['contributionCalendar']
-           weeks=cal['weeks'][-52:]
-           total=cal['totalContributions']
-           for repo in d['repositories']['nodes']:
-            for e in repo['languages']['edges']:
-             k=e['node']['name'];langs[k]=langs.get(k,0)+e['size']
-          a=txt(32,43,'05   /   LANGUAGE MIX',17,blue,True)+txt(968,43,'PUBLIC CODE BY SIZE',16,soft,True,500,'end')
+          try:
+           if os.getenv('GH_TOKEN'):
+            query="""query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{contributionCount weekday}}}} repositories(first:100,orderBy:{field:PUSHED_AT,direction:DESC},isFork:false,privacy:PUBLIC){nodes{languages(first:20,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}}}}}"""
+            req=urllib.request.Request('https://api.github.com/graphql',data=json.dumps(dict(query=query,variables=dict(login=user))).encode(),headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Content-Type':'application/json'})
+            d=json.load(urllib.request.urlopen(req,timeout=30))['data']['user']
+            cal=d['contributionsCollection']['contributionCalendar']
+            weeks=cal['weeks'][-52:]
+            total=cal['totalContributions']
+            for repo in d['repositories']['nodes']:
+             for e in repo['languages']['edges']:
+              k=e['node']['name'];langs[k]=langs.get(k,0)+e['size']
+          except Exception as exc:
+           print('::warning::GitHub stats unavailable. '+type(exc).__name__)
+           langs={};weeks=[];total=None
+          a=txt(32,43,'08   /   LANGUAGE MIX',17,blue,True)+txt(968,43,'PUBLIC CODE BY SIZE',16,soft,True,500,'end')
           for i,(k,v) in enumerate(sorted(langs.items(),key=lambda kv:-kv[1])[:4]):
            y=76+i*43
            f=v/sum(langs.values())
            c=[blue,red,'#879cff','#ffab75'][i]
            a+=txt(32,y+15,k[:16],18,white,True)+rect(232,y,630,16,'#20375a',8)+rect(232,y,round(630*f,2),16,c,8,'class="bar"')+txt(965,y+15,f'{f:.1%}',18,c,True,600,'end')
-          if not langs:a+=txt(32,94,'Language bars appear when public code is available.',21,soft)
+          if not langs:a+=txt(32,94,'Language shares appear after GitHub returns code data.',21,soft)
           y=98+max(len(langs) and min(4,len(langs)),1)*43
-          a+=line(f'M32 {y}H968','#304563',1)+txt(32,y+45,'06   /   CONTRIBUTIONS',17,red,True)
+          a+=line(f'M32 {y}H968','#304563',1)+txt(32,y+45,'09   /   CONTRIBUTIONS',17,red,True)
           a+=txt(968,y+45,('LAST YEAR   /   '+str(total)) if total!=None else 'SYNC ON GITHUB',17,white,True,600,'end')
           for j in range(52):
            for k in range(7):
@@ -135,41 +177,41 @@ jobs:
             if n:a+=rect(34+18*j,y+73+day['weekday']*18,14,14,['#0c679c','#159cd8',blue,red][min(n-1,3)],3,'class="blink"' if n>=4 else '')
           a+=txt(34,y+231,'52 WEEKS',15,soft,True)+txt(690,y+231,'LESS',15,soft,True)+txt(917,y+231,'MORE',15,soft,True)
           for j,c in enumerate(['#193051','#0c679c','#159cd8',blue,red]):a+=rect(749+j*31,y+216,22,16,c,3)
+          points=[(41+i*18,y+80+18*(next((d['weekday'] for d in weeks[i]['contributionDays'] if d['contributionCount']),i//4%7) if i<len(weeks) else i//4%7)) for i in range(52)]
+          path='M'+' '.join('%d,%d'%p for p in points)
+          for i in range(9):
+           a+=line(path,white if i==0 else '#ff6588',11,f'pathLength="1000" stroke-dasharray="1 999" stroke-linecap="round" class="snake" style="animation-delay:{-6+i*.28}s;opacity:{1-i*.09}"')
           panel('activity',1000,y+260,a)
-          def pic(n,alt,w='100%'):
-           return f'<img src="./neon-city/{n}.svg" width="{w}" alt="{alt}" />'
-          readme=f'''<div align="center">
-          {pic('city','Almohamadi Thani Saleh Omar • Computer Networks and Security • Johor Bahru')}
-          <br>
-          {pic('profile','Student from Yemen at Universiti Teknologi Malaysia • Dean’s List, Semester 1')}
-          <br>
-          {pic('labs','Networking labs in Cisco Packet Tracer','49%')}
-          {pic('lock','ESP32 smart lock design study with RFID, QR codes and face recognition','49%')}
-          <br>
-          <a href="{url}/professional-development-portfolio">{pic('portfolio','Open my professional development portfolio')}</a>
-          <br>
-          <a href="{url}?tab=repositories">{pic('activity','Language mix and GitHub contributions')}</a>
-          </div>
-
-          <p align="center"><strong>C++</strong> · Cisco Packet Tracer · ESP32 · GitHub</p>
+          def card(n,alt,target='',width='100%'):
+           tag=f'<img src="./neon-city/{n}.svg" width="{width}" alt="{alt}" />'
+           return f'<a href="{target}">{tag}</a>' if target else tag
+          cards=[card('city','Almohamadi Thani Saleh Omar • Computer Networks and Security'),
+          card('linkedin','LinkedIn',linkedin,'49%')+' '+card('portfolio','Group assignments and project',portfolio,'49%'),
+          card('profile','Thani, 19, from Aden, Yemen. Arabic and English. TOEFL iBT. Gaming.'),
+          card('education','Sama Aden • UTM bridging programme • UTM SECRH, Year 1 Semester 2 • CGPA 3.77 • Dean’s List Semester 1'),
+          card('courses',' • '.join(t for c,t in courses)),
+          card('detector','Dehydration Detector • Design Thinking group project in progress',portfolio),
+          card('assignments','Group work • NALI Visit and AI Video, Industry Talk and Poster, Academic Report, Newsletter and PC Assembly Lab',portfolio),
+          card('skills','C++, Packet Tracer, Deeds, MySQL Workbench, Visual Studio and Dev-C++'),
+          card('roadmap','Network engineering, network security and ethical hacking. Planning to learn Linux and pursue CCNA.'),
+          card('activity','Language mix and GitHub contributions',url+'?tab=repositories')]
+          readme='<div align="center">\n'+'\n<br>\n'.join(cards)+'</div>\n'
+          readme+=f"""
+          [LinkedIn]({linkedin}) · [Group assignments and Design Thinking project]({portfolio}) · [Repositories]({url}?tab=repositories)
 
           <details>
-          <summary>Research interests and chart notes</summary>
+          <summary>How to read the charts</summary>
 
-          How can packet traces distinguish routing errors from DNS failures? How little personal data can a smart lock store while still verifying access?
-
-          Language shares use bytes from up to 100 recently pushed public, non-fork repositories and up to 20 languages per repository. The chart shows the four largest shares. The grid covers 52 calendar weeks. GitHub supplies the annual total separately. Charts reflect the last workflow run.
+          The bars show the four largest language shares by bytes, using up to 20 languages from each of my 100 most recently pushed public, non-fork repositories. The grid shows 52 weeks of GitHub activity. The annual total comes from GitHub. The moving snake is decorative. Figures refresh when the workflow runs.
 
           </details>
-
-          <p align="center"><a href="{url}/professional-development-portfolio">Portfolio</a>　 / 　<a href="{url}?tab=repositories">Repositories</a>　 / 　<a href="{url}">@{user}</a></p>
-          '''
+          """
           Path('README.md').write_text(readme)
       - name: Publish profile
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md neon-city/{city,profile,labs,lock,portfolio,activity}.svg
+          git add README.md neon-city/{city,profile,education,courses,detector,assignments,skills,roadmap,linkedin,portfolio,activity}.svg
           git diff --cached --quiet && exit 0
           git commit -m "Update Neon City profile"
           git push
