@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 240" width="1000" height="240">
+ <defs><linearGradient id="bg" x2="1" y2=".7"><stop stop-color="#102954"/><stop offset=".55" stop-color="#08132b"/><stop offset="1" stop-color="#200e29"/></linearGradient>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#050d27"/><stop offset=".42" stop-color="#173564"/><stop offset=".69" stop-color="#ae315b"/><stop offset="1" stop-color="#050920"/></linearGradient>
+ <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffad75"/><stop offset=".55" stop-color="#ff334e"/><stop offset="1" stop-color="#f1096a"/></linearGradient>
+ <clipPath id="disc"><circle cx="500" cy="204" r="113"/></clipPath>
+ <clipPath id="panel"><rect width="1000" height="240" rx="22"/></clipPath>
+ <style>
+ @keyframes wink{50%{opacity:.24}} @keyframes run{to{stroke-dashoffset:-600}}
+ @keyframes train{from{transform:translateX(-290px)}to{transform:translateX(1050px)}}
+ @keyframes rise{50%{transform:translateY(-7px)}}
+ @keyframes scan{from{transform:translateY(-24px)}to{transform:translateY(36px)}}
+ @keyframes grow{from{transform:scaleX(0)}}
+ @keyframes type{0%{clip-path:inset(0 100% 0 0)}45%,100%{clip-path:inset(0 0 0 0)}}
+ .type{transform-box:fill-box;animation:type 9s steps(31) infinite}.bar{transform-box:fill-box;animation:grow 1.6s ease-out}
+ .blink{animation:wink 2.3s infinite}.rise{animation:rise 4s ease-in-out infinite}.scan{animation:scan 2.6s ease-in-out infinite alternate}
+ .train{animation:train 9s linear infinite}.flow{stroke-dasharray:14 286;animation:run 6s linear infinite}
+ @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+ </style></defs><g clip-path="url(#panel)"><rect x="0" y="0" width="1000" height="240" rx="0" fill="url(#bg)" /><text x="36" y="42" fill="#4de4ff" font-family="monospace" font-size="17" font-weight="600" text-anchor="start">01   /   PROFILE</text><text x="36" y="88" fill="#f4f7ff" font-family="Arial, sans-serif" font-size="33" font-weight="600" text-anchor="start">Universiti Teknologi Malaysia</text><text x="36" y="128" fill="#b4c7e5" font-family="Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start">I’m a student from Yemen learning how networks route traffic,</text><text x="36" y="158" fill="#b4c7e5" font-family="Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start">how devices verify access and where connections break.</text><text x="36" y="206" fill="#ff9885" font-family="monospace" font-size="18" font-weight="600" text-anchor="start">★  DEAN’S LIST   /   SEMESTER 1</text><g class="rise"><circle cx="866" cy="120" r="83" fill="none" stroke="#214271" stroke-width="2" stroke-dasharray="18 5"/><circle cx="866" cy="120" r="72" fill="none" stroke="#4de4ff" stroke-width="2" stroke-dasharray="18 5"/><circle cx="866" cy="120" r="65" fill="none" stroke="#163261" stroke-width="2" stroke-dasharray="18 5"/><text x="866" y="135" fill="#f4f7ff" font-family="monospace" font-size="46" font-weight="800" text-anchor="middle">TS</text><circle cx="938" cy="120" r="7" fill="#ff4969" class="blink"/></g></g><rect x="1" y="1" width="998" height="238" rx="21" fill="none" stroke="#31517a" stroke-width="2"/></svg>
